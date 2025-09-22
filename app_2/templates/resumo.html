@@ -1,0 +1,41 @@
+// ================================================
+// templates/resumo.html — visão executiva
+// ================================================
+"""
+
+{% extends 'base.html' %}
+{% block content %}
+<h3>Resumo</h3>
+
+<div class="row g-3 mb-4">
+  {% for status, total in resumo_status %}
+  <div class="col-md-2">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <div class="fs-6 text-muted">{{ status }}</div>
+        <div class="display-6">{{ total }}</div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<h5>Próximas entregas</h5>
+<table class="table table-sm">
+  <thead>
+    <tr><th>Data</th><th>Cliente</th><th>Produto</th><th>OP</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    {% for r in proximos %}
+    <tr>
+      <td>{{ r.data_entrega }}</td>
+      <td>{{ r.cliente }}</td>
+      <td>{{ r.cod_produto }}</td>
+      <td>{{ r.op or '-' }}</td>
+      <td>{{ r.status }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+"""

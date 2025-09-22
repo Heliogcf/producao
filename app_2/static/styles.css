@@ -1,0 +1,25 @@
+// ================================================
+// static/styles.css — ajustes simples
+// ================================================
+"""
+.badge { font-size: .8rem; }
+.card .display-6 { font-weight: 700; }
+"""
+
+
+// ================================================
+// Como rodar (passo a passo)
+// ================================================
+/*
+python3 -m venv .venv
+source .venv/bin/activate # (Linux/macOS) | .venv\Scripts\activate (Windows)
+pip install -r requirements.txt
+python init_db.py
+python app.py
+
+
+Acesse: http://localhost:8000
+- Resumo executivo: "/"
+- Listagem/consulta: "/pedidos"
+- Cadastro/edição: "/novo" e "/editar/<id>"
+*/

@@ -1,0 +1,78 @@
+// ================================================
+// ================================================
+"""
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ 'Editar' if dado else 'Novo' }} registro</h3>
+<form method="post" class="row g-3">
+<div class="col-md-4">
+<label class="form-label">Cliente*</label>
+<input name="cliente" class="form-control" required value="{{ dado.cliente if dado else '' }}">
+</div>
+<div class="col-md-4">
+<label class="form-label">Cod_produto*</label>
+<input name="cod_produto" class="form-control" required value="{{ dado.cod_produto if dado else '' }}">
+</div>
+<div class="col-md-4">
+<label class="form-label">Recebimento</label>
+<input type="date" name="recebimento" class="form-control" value="{{ dado.recebimento|safe if dado and dado.recebimento else '' }}">
+</div>
+
+
+<div class="col-md-3">
+<label class="form-label">CP</label>
+<input name="cp" class="form-control" value="{{ dado.cp if dado else '' }}">
+</div>
+<div class="col-md-3">
+<label class="form-label">OP</label>
+<input name="op" class="form-control" value="{{ dado.op if dado else '' }}">
+</div>
+<div class="col-md-3">
+<label class="form-label">Codigo interno</label>
+<input name="codigo_interno" class="form-control" value="{{ dado.codigo_interno if dado else '' }}">
+</div>
+<div class="col-md-3">
+<label class="form-label">Sequencia</label>
+<input name="sequencia" class="form-control" value="{{ dado.sequencia if dado else '' }}">
+</div>
+
+
+<div class="col-md-3">
+<label class="form-label">Qtd lote</label>
+<input type="number" name="qtd_lote" class="form-control" value="{{ dado.qtd_lote if dado else '' }}">
+</div>
+<div class="col-md-3">
+<label class="form-label">Data entrega</label>
+<input type="date" name="data_entrega" class="form-control" value="{{ dado.data_entrega|safe if dado and dado.data_entrega else '' }}">
+</div>
+<div class="col-md-3">
+<label class="form-label">Status*</label>
+<select name="status" class="form-select" required>
+{% for s in status_opcoes %}
+<option value="{{s}}" {% if dado and dado.status==s %}selected{% endif %}>{{s}}</option>
+{% endfor %}
+</select>
+</div>
+<div class="col-md-3">
+<label class="form-label">Saldo do pedido</label>
+<input type="number" name="saldo_pedido" class="form-control" value="{{ dado.saldo_pedido if dado else '' }}">
+</div>
+
+
+<div class="col-12">
+<label class="form-label">Descrição</label>
+<input name="descricao" class="form-control" value="{{ dado.descricao if dado else '' }}">
+</div>
+<div class="col-12">
+<label class="form-label">Histórico / Observações</label>
+<textarea name="historico" class="form-control" rows="3">{{ dado.historico if dado else '' }}</textarea>
+</div>
+
+
+<div class="col-12 d-flex gap-2">
+<button class="btn btn-primary" type="submit">Salvar</button>
+<a class="btn btn-secondary" href="{{ url_for('listar') }}">Cancelar</a>
+</div>
+</form>
+{% endblock %}
+"""
